@@ -1,0 +1,50 @@
+{
+  "anthropic_version": "bedrock-2023-05-31",
+  "max_tokens": 1024,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Analyze this text and return summary, topics, and sentiment: 'Python is great for ML. Many teams use it in production.'"
+    }
+  ],
+  "tools": [
+    {
+      "tool_use": {
+        "name": "return_structured_response",
+        "description": "Return the structured analysis.",
+        "input_schema": {
+          "type": "object",
+          "properties": {
+            "summary": {
+              "type": "string",
+              "title": "Summary"
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "title": "Topics"
+            },
+            "sentiment": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sentiment"
+            }
+          },
+          "required": ["summary", "topics"]
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "tool",
+    "name": "return_structured_response"
+  }
+}
